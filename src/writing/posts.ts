@@ -11,7 +11,7 @@
  * date: 2026-09-03          # ISO date; used for ordering + display
  * updated: 2026-09-05       # optional
  * tags: [finance, co-op]    # optional
- * kind: essay               # optional: essay | note (default note)
+ * kind: essay               # optional: essay | note | poem (default note)
  * thumbnail: my-post.png   # optional: image filename in src/assets
  * draft: true               # optional: hidden in production builds
  * ---
@@ -19,7 +19,7 @@
  * The URL slug is the filename (e.g. `finance-in-practice.md` → /writing/finance-in-practice).
  */
 
-export type PostKind = "essay" | "note";
+export type PostKind = "essay" | "note" | "poem";
 
 export interface PostMeta {
   slug: string;
@@ -86,7 +86,7 @@ const toPost = (path: string, src: string): Post => {
   const { data, body } = parseFrontmatter(src);
   const words = body.replace(/```[\s\S]*?```/g, "").split(/\s+/).filter(Boolean).length;
   const tags = Array.isArray(data.tags) ? (data.tags as string[]) : [];
-  const kind = (["essay", "note"] as const).find((k) => k === data.kind) ?? "note";
+  const kind = (["essay", "note", "poem"] as const).find((k) => k === data.kind) ?? "note";
   return {
     slug,
     title: typeof data.title === "string" ? data.title : slug,

@@ -10,12 +10,14 @@ import "./writing.css";
 const KIND_LABEL: Record<PostKind, string> = {
   essay: "essay",
   note: "note",
+  poem: "poem",
 };
 
 const FILTERS: { id: PostKind | "all"; label: string }[] = [
   { id: "all", label: "all" },
   { id: "essay", label: "essays" },
   { id: "note", label: "notes" },
+  { id: "poem", label: "poems" },
 ];
 
 const fade = (i: number) => ({

@@ -12,6 +12,7 @@ import "./writing.css";
 const KIND_LABEL: Record<PostKind, string> = {
   essay: "essay",
   note: "note",
+  poem: "poem",
 };
 
 interface TocItem {
@@ -167,7 +168,7 @@ const WritingPost: React.FC = () => {
             )}
 
             <motion.article {...enter(0.16)} className="mt-10">
-              <Markdown source={post.body} />
+              <Markdown source={post.body} className={post.kind === "poem" ? "wr-poem" : undefined} />
             </motion.article>
 
             <motion.footer

@@ -29,6 +29,10 @@
 .wr-prose p + p {
   margin-top: 1.15em;
 }
+/* free verse: every line of a stanza in the source is a line on the page */
+.wr-poem p {
+  white-space: pre-line;
+}
 /* a paragraph that is only bold text labels the list under it: more space above, little below */
 .wr-prose .wr-label {
   margin-top: 1.6em;

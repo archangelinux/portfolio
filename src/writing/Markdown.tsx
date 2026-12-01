@@ -261,8 +261,8 @@ const components: Components = {
   img: Img,
 };
 
-const Markdown: React.FC<{ source: string }> = ({ source }) => (
-  <div className="wr-prose">
+const Markdown: React.FC<{ source: string; className?: string }> = ({ source, className }) => (
+  <div className={["wr-prose", className].filter(Boolean).join(" ")}>
     <ReactMarkdown
       remarkPlugins={[remarkGfm, remarkCallouts, remarkCodeMeta]}
       rehypePlugins={[rehypeRaw, rehypeHeadingIds, rehypeLabels, rehypeSectionBoxes, [rehypeHighlight, { detect: false }]]}
