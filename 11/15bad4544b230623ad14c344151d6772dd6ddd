@@ -1,0 +1,33 @@
+src/writing/WritingPost.tsx
+  s_299b372848c23e::t_0b1c7fbee8ae98 15,171
+src/content/writing/writing-template.md
+  s_299b372848c23e::t_0b1c7fbee8ae98 27
+src/writing/WritingIndex.tsx
+  s_299b372848c23e::t_0b1c7fbee8ae98 13,20
+src/writing/Markdown.tsx
+  s_299b372848c23e::t_0b1c7fbee8ae98 264-265
+src/writing/posts.ts
+  s_299b372848c23e::t_0b1c7fbee8ae98 14,22,89
+src/writing/writing.css
+  s_299b372848c23e::t_0b1c7fbee8ae98 32-35
+src/content/writing/afterimages.md
+  s_299b372848c23e::t_4a28ca66ddc222 1-23
+src/content/writing/nested-thoughts.md
+  s_299b372848c23e::t_e9cee5edbb79d5 1-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1115bad4544b230623ad14c344151d6772dd6ddd",
+  "prompts": {},
+  "sessions": {
+    "s_299b372848c23e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4401835b-e35c-41c1-932a-c35d09026e9c",
+        "model": "claude-fable-5-1"
+      },
+      "human_author": "archangelinux <mthrange@gmail.com>"
+    }
+  }
+}
