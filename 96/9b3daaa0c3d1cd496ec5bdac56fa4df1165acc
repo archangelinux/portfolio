@@ -1,0 +1,19 @@
+src/content/writing/nested-thoughts.md
+  s_87a04240af56d9::t_6c272925c2938c 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "969b3daaa0c3d1cd496ec5bdac56fa4df1165acc",
+  "prompts": {},
+  "sessions": {
+    "s_87a04240af56d9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7e8aa8f4-ec2a-4ed8-badb-59dea2ee85ef",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "archangelinux <mthrange@gmail.com>"
+    }
+  }
+}
