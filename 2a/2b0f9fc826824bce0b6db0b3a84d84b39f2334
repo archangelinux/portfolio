@@ -1,0 +1,32 @@
+src/index.css
+  s_87a04240af56d9::t_b3a87967c1e8ec 23
+src/App.tsx
+  s_87a04240af56d9::t_a06ecde76849c1 127
+  s_87a04240af56d9::t_ea2fddca231407 67-68,70
+  s_87a04240af56d9::t_9daca706764598 125
+  s_87a04240af56d9::t_b3a87967c1e8ec 69
+  s_87a04240af56d9::t_5bd01d7728a835 16
+src/scenes/Signature.tsx
+  s_87a04240af56d9::t_890010d234d971 1-2,9,18-21,45-46
+  s_87a04240af56d9::t_04b99702e5c176 3-8,10-17,22-44
+src/scenes/navbar.tsx
+  s_87a04240af56d9::t_890010d234d971 168
+  s_87a04240af56d9::t_5bd01d7728a835 10
+  s_87a04240af56d9::t_04b99702e5c176 169
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2a2b0f9fc826824bce0b6db0b3a84d84b39f2334",
+  "prompts": {},
+  "sessions": {
+    "s_87a04240af56d9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7e8aa8f4-ec2a-4ed8-badb-59dea2ee85ef",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "archangelinux <mthrange@gmail.com>"
+    }
+  }
+}
