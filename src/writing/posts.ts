@@ -8,11 +8,12 @@
  * ---
  * title: Finance in practice
  * description: A running journal from my Wealthsimple term.
- * date: 2026-09-03          # ISO date; used for ordering + display
+ * date: 2026-09-03          # ISO date; used for ordering + display. Optional: an undated post is listed last
  * updated: 2026-09-05       # optional
  * tags: [finance, co-op]    # optional
  * kind: essay               # optional: essay | note | poem (default note)
  * thumbnail: my-post.png   # optional: image filename in src/assets
+ * lines: true               # optional: keep every source line as a line on the page (always on for poems)
  * draft: true               # optional: hidden in production builds
  * ---
  *
@@ -25,11 +26,14 @@ export interface PostMeta {
   slug: string;
   title: string;
   description?: string;
+  /** ISO date, or "" for an undated post */
   date: string;
   updated?: string;
   tags: string[];
   kind: PostKind;
   draft: boolean;
+  /** every line of the source is a line on the page */
+  lines: boolean;
   thumbnail?: string;
   readingMinutes: number;
 }
@@ -91,11 +95,12 @@ const toPost = (path: string, src: string): Post => {
     slug,
     title: typeof data.title === "string" ? data.title : slug,
     description: typeof data.description === "string" ? data.description : undefined,
-    date: typeof data.date === "string" ? data.date : "1970-01-01",
+    date: typeof data.date === "string" ? data.date : "",
     updated: typeof data.updated === "string" ? data.updated : undefined,
     tags,
     kind,
     draft: data.draft === true,
+    lines: kind === "poem" || data.lines === true,
     thumbnail: typeof data.thumbnail === "string" ? assetUrls[`../assets/${data.thumbnail}`] : undefined,
     readingMinutes: Math.max(1, Math.round(words / wordsPerMinute)),
     body,

@@ -62,11 +62,11 @@ const WritingIndex: React.FC = () => {
             {years.map((year, yi) => (
               <section key={year}>
                 <motion.h2 {...fade(1 + yi)} className="text-[11px] text-faint tracking-[0.12em] mb-4">
-                  {year}
+                  {year || "undated"}
                 </motion.h2>
                 <ul className="divide-y divide-ink/[0.06] border-t border-b border-ink/[0.06]">
                   {visible
-                    .filter((p) => p.date.startsWith(year))
+                    .filter((p) => p.date.slice(0, 4) === year)
                     .map((p, i) => (
                       <motion.li key={p.slug} {...fade(2 + yi + i)}>
                         <Link
@@ -74,7 +74,7 @@ const WritingIndex: React.FC = () => {
                           className="group grid grid-cols-[72px_1fr] md:grid-cols-[96px_1fr_auto] gap-x-4 py-4 items-baseline"
                         >
                           <span className="text-[11px] text-mute tabular-nums">
-                            {formatDate(p.date).replace(`, ${year}`, "")}
+                            {p.date && formatDate(p.date).replace(`, ${year}`, "")}
                           </span>
                           <span className="min-w-0 flex items-start gap-4">
                             <span className="min-w-0 flex-1">

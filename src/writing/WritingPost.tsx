@@ -134,7 +134,7 @@ const WritingPost: React.FC = () => {
                 <span className="px-1.5 h-[16px] inline-flex items-center rounded-full bg-card text-ink/70">
                   {KIND_LABEL[post.kind]}
                 </span>
-                <span>{formatDate(post.date)}</span>
+                {post.date && <span>{formatDate(post.date)}</span>}
                 {post.updated && <span className="text-faint">updated {formatDate(post.updated)}</span>}
                 <span className="text-faint">{post.readingMinutes} min read</span>
                 {post.draft && <span className="text-acc-orange">draft</span>}
@@ -168,7 +168,7 @@ const WritingPost: React.FC = () => {
             )}
 
             <motion.article {...enter(0.16)} className="mt-10">
-              <Markdown source={post.body} className={post.kind === "poem" ? "wr-poem" : undefined} />
+              <Markdown source={post.body} className={post.lines ? "wr-poem" : undefined} />
             </motion.article>
 
             <motion.footer

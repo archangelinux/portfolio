@@ -51,7 +51,7 @@ const HomePreview: React.FC = () => {
           <Row
             to={`/writing/${latest.slug}`}
             title={<span className="font-serif text-[16px] font-semibold">{latest.title}</span>}
-            meta={formatDate(latest.date)}
+            meta={latest.date ? formatDate(latest.date) : undefined}
             sub={latest.description}
           />
         </Block>
