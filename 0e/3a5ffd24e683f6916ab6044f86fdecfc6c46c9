@@ -1,0 +1,27 @@
+src/content/writing/a-few-of-my-favourite-things.md
+  s_87a04240af56d9::t_36037da17c9ca0 1-74
+src/scenes/HomePreview.tsx
+  s_87a04240af56d9::t_36037da17c9ca0 54
+src/writing/WritingPost.tsx
+  s_87a04240af56d9::t_36037da17c9ca0 137,171
+src/writing/posts.ts
+  s_87a04240af56d9::t_36037da17c9ca0 11,16,29,35-36,98,103
+src/writing/WritingIndex.tsx
+  s_87a04240af56d9::t_36037da17c9ca0 65,69,77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0e3a5ffd24e683f6916ab6044f86fdecfc6c46c9",
+  "prompts": {},
+  "sessions": {
+    "s_87a04240af56d9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7e8aa8f4-ec2a-4ed8-badb-59dea2ee85ef",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "archangelinux <mthrange@gmail.com>"
+    }
+  }
+}
