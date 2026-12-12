@@ -2,7 +2,7 @@ import React, { CSSProperties, useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import useMediaQuery from "@/hooks/useMediaQuery";
 import "./library.css";
-import { books, coverSrc, hash, CLOTH, inkFor, colorCache, loadSpineColor, loadAllSpineColors, thickness, type Book } from "./books";
+import { books, coverSrc, hash, CLOTH, inkFor, colorCache, loadSpineColor, loadAllSpineColors, thickness, spineImage, heightFactor, type Book } from "./books";
 
 const useSpineColor = (src: string | undefined, fallback: string, override?: string) => {
   const [color, setColor] = useState(override ?? (src && colorCache.get(src)) ?? fallback);
@@ -15,7 +15,6 @@ const useSpineColor = (src: string | undefined, fallback: string, override?: str
   return color;
 };
 
-const SHELF_THICKNESS = books.reduce((sum, b) => sum + thickness(b), 0);
 const SHELF_EXTRA = (books.length - 1) * 2 + 4; // `.books` gaps plus its left padding
 
 const CH = 0.6 * 1.04; // JetBrains Mono advance per glyph, plus letter-spacing
@@ -31,14 +30,21 @@ const textUnits = (b: Book) =>
 const PERSPECTIVE = 1100;
 const PULL = 24;
 
+/** Height a spine set in type needs to fit its text at the smallest type size. */
+const textNeed = (b: Book, minFs: number, pad: number) =>
+  textUnits(b) * minFs + pad + (b.author ? 8 : 0);
+
 /** Pixel dimensions of one book at the given shelf scale. */
 const measure = (book: Book, scale: number, rowBase: number, minFs: number) => {
   const h = hash(book.isbn);
-  const D = Math.round(thickness(book) * scale);
-  // shared row height (sized so the longest spine fits at MIN_FS) plus a few
-  // px of per-book variation; the type then shrinks only as far as needed
-  const H = Math.round(rowBase + (h % 30) * scale);
+  // every book stands at the shared row height times its own height class
+  // (tall, regular, short, tiny), plus a few px of per-book variation
+  const H = Math.round(rowBase * heightFactor(book) + (h % 10) * scale);
   const W = Math.round(H * 0.64);
+  // a spine image keeps its own proportions, so its thickness follows its height
+  const img = spineImage(book);
+  if (img) return { D: Math.round(H * img.aspect), H, W, fs: minFs };
+  const D = Math.round(thickness(book) * scale);
   const room = H - SPINE_PAD - (book.author ? 8 : 0);
   const fs = Math.max(minFs, Math.min(5.5 + D * 0.11, 11, room / textUnits(book)));
   return { D, H, W, fs };
@@ -56,9 +62,11 @@ interface BookProps {
 
 const BookSpine: React.FC<BookProps> = ({ book, geo, openX, open, onToggle }) => {
   const src = coverSrc(book);
+  const img = spineImage(book);
   const h = hash(book.isbn);
   const fallback = CLOTH[h % CLOTH.length];
-  const spine = useSpineColor(src, fallback, book.spine?.color);
+  // the book's other faces take their colour from the spine image when there is one
+  const spine = useSpineColor(img?.src ?? src, fallback, book.spine?.color);
   const ink = book.spine?.textColor ?? inkFor(spine);
   const fav = book.shelf === "favourites";
   const { D, H, W, fs } = geo;
@@ -90,10 +98,16 @@ const BookSpine: React.FC<BookProps> = ({ book, geo, openX, open, onToggle }) =>
       {/* body slides the book off the shelf; block then turns it to face the viewer */}
       <div className="book-body">
         <div className="book-block">
-          <div className="face spine">
-            <span className="spine-title">{book.title}</span>
-            <span className="spine-author">{book.author}</span>
-          </div>
+          {img ? (
+            <div className="face spine photo">
+              <img className={img.sideways ? "sideways" : undefined} src={img.src} alt="" draggable={false} />
+            </div>
+          ) : (
+            <div className="face spine">
+              <span className="spine-title">{book.title}</span>
+              <span className="spine-author">{book.author}</span>
+            </div>
+          )}
           <div className="face cover">
             {src ? (
               <img src={src} alt="" loading="lazy" draggable={false} />
@@ -165,18 +179,34 @@ const Library: React.FC<{ compact?: boolean; bare?: boolean; maxScale?: number }
   }, []);
   const rowWidth = rowBox?.width;
   const baseScale = maxScale ?? (isMobile ? 0.42 : 0.52);
-  // 8px of slack covers per-book rounding of the thicknesses
   // a capped footer shelf shrinks its spine type too, so the books keep their
   // proportions (book height is set by the type, thickness by the scale)
   const minFs = compact ? MIN_FS_COMPACT : MIN_FS * Math.min(1, (maxScale ?? 0.52) / 0.52);
-  const fitScale = rowWidth ? (rowWidth - SHELF_EXTRA - 8) / SHELF_THICKNESS : baseScale;
-  const scale = Math.min(baseScale, fitScale);
-  const rowBase = Math.max(
-    280 * scale,
-    ...books.map((b) => textUnits(b) * minFs + SPINE_PAD * (compact ? 0.6 : 1) + (b.author ? 8 : 0))
-  );
-
-  const geos = books.map((b) => measure(b, scale, rowBase, minFs));
+  const pad = SPINE_PAD * (compact ? 0.6 : 1);
+  // the row height at which a regular book stands: tall enough for the longest
+  // typeset spine to fit its text (a spine image carries its own text)
+  const layout = (scale: number) => {
+    const rowBase = Math.max(
+      280 * scale,
+      ...books.filter((b) => !spineImage(b)).map((b) => textNeed(b, minFs, pad) / heightFactor(b))
+    );
+    return books.map((b) => measure(b, scale, rowBase, minFs));
+  };
+  const width = (gs: Geometry[]) => gs.reduce((sum, g) => sum + g.D, 0);
+  // 8px of slack covers per-book rounding of the thicknesses
+  const avail = rowWidth ? rowWidth - SHELF_EXTRA - 8 : Infinity;
+  let geos = layout(baseScale);
+  if (width(geos) > avail) {
+    // A shelf too wide for its row first thins the typeset spines, down to 60%
+    // of full thickness. Spine images can't thin without distorting, so any
+    // remaining excess shrinks every book uniformly.
+    const imgWidth = geos.reduce((sum, g, i) => sum + (spineImage(books[i]) ? g.D : 0), 0);
+    const textWidth = width(geos) - imgWidth;
+    const thin = textWidth > 0 ? Math.max(0.6, Math.min(1, (avail - imgWidth) / textWidth)) : 1;
+    geos = layout(baseScale * thin);
+    const k = Math.min(1, avail / width(geos));
+    if (k < 1) geos = geos.map((g) => ({ D: Math.round(g.D * k), H: Math.round(g.H * k), W: Math.round(g.W * k), fs: g.fs * k }));
+  }
   // Where each open cover goes. Turned in place, a cover's left edge lands on
   // its spine's centre, so by default it is shifted back to sit centred over
   // the spine. But the open book is also nearer the viewer than the shelf, and

@@ -115,6 +115,39 @@
 .face.spine::before { top: 7px; }
 .face.spine::after { bottom: 7px; box-shadow: 0 -2px 0 rgba(222, 190, 120, 0.25); }
 
+/* a real spine image replaces the cloth, the type and the gilt bands */
+.face.spine.photo {
+  padding: 0;
+  overflow: hidden;
+  background-image: none;
+}
+.face.spine.photo::before { content: none; }
+/* the same edge shading as a cloth spine, laid over the image */
+.face.spine.photo::after {
+  inset: 0;
+  left: 0;
+  right: 0;
+  height: auto;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0%, rgba(255, 255, 255, 0.05) 18%, transparent 55%, rgba(0, 0, 0, 0.12) 100%);
+  box-shadow: none;
+}
+.face.spine.photo img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* an image of the spine lying on its side: sized to the spine turned over, then
+   rotated so its top edge runs down the right, the way English spines read */
+.face.spine.photo img.sideways {
+  width: var(--h);
+  height: var(--d);
+  transform-origin: 0 0;
+  transform: translateX(var(--d)) rotate(90deg);
+}
+
 .spine-title,
 .spine-author {
   display: block;

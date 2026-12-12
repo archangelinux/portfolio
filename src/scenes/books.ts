@@ -1,5 +1,6 @@
 /** The books on the shelf, their covers and spine colours. */
 import libraryData from "@/data/library.json";
+import spineData from "@/data/spines.json";
 
 export interface Book {
   isbn: string;
@@ -9,6 +10,8 @@ export interface Book {
   rating?: number | null;
   note?: string;
   pages?: number;
+  /** how tall the book stands: "tall", "regular" (the default), "short" or "tiny" */
+  height?: string;
   cover?: string;
   spine?: { color?: string; textColor?: string; image?: string };
 }
@@ -29,6 +32,27 @@ const customCovers = import.meta.glob<string>("../assets/library/*.{jpg,jpeg,png
 export const coverSrc = (b: Book): string | undefined => {
   if (b.cover && !b.cover.startsWith("TODO")) return customCovers[`../assets/library/${b.cover}`];
   return Object.entries(fetchedCovers).find(([k]) => k.includes(`/${b.isbn}.`))?.[1];
+};
+
+// real spine images in src/assets/library/spines/, keyed by isbn; their
+// proportions are recorded in spines.json by `npm run spines`
+const spineImages = import.meta.glob<string>("../assets/library/spines/*.{jpg,jpeg,png}", {
+  eager: true,
+  import: "default",
+});
+const spineInfo = spineData as Record<string, { aspect: number; sideways?: boolean }>;
+
+export interface SpineImage {
+  src: string;
+  /** width over height of the upright spine */
+  aspect: number;
+  /** the image shows the spine lying on its side and is turned upright when drawn */
+  sideways: boolean;
+}
+export const spineImage = (b: Book): SpineImage | undefined => {
+  const info = spineInfo[b.isbn];
+  const src = Object.entries(spineImages).find(([k]) => k.includes(`/${b.isbn}.`))?.[1];
+  return info && src ? { src, aspect: info.aspect, sideways: !!info.sideways } : undefined;
 };
 
 export const hash = (s: string) => {
@@ -104,10 +128,16 @@ export const loadSpineColor = (src: string) => {
 export const loadAllSpineColors = () =>
   Promise.all(
     books.flatMap((b) => {
-      const src = coverSrc(b);
+      // a book with a spine image takes its colour from that image
+      const src = spineImage(b)?.src ?? coverSrc(b);
       return src && !b.spine?.color ? [loadSpineColor(src)] : [];
     })
   );
 
-// unscaled thickness of a spine: roughly 1px per 12 pages at full size
+// Unscaled thickness of a spine set in type: roughly 1px per 12 pages at full
+// size. A spine image sets its own thickness from its proportions instead.
 export const thickness = (b: Book) => Math.max(15, (b.pages ?? 300) / 12);
+
+// How tall a book stands against a regular one, from library.json's `height`.
+const HEIGHTS: Record<string, number> = { tall: 1.14, regular: 1, short: 0.87, tiny: 0.72 };
+export const heightFactor = (b: Book) => HEIGHTS[b.height ?? "regular"] ?? 1;

@@ -9,9 +9,10 @@
     "spine": {
       "color": "Optional hex. Overrides the color sampled from the cover.",
       "textColor": "Optional hex.",
-      "image": "Optional path under src/assets/library/ for a photographed spine. Skips procedural generation."
+      "image": "Not set here. A real spine image goes in src/assets/library/spines/<isbn>.jpg (or .png), followed by `npm run spines`; the shelf then shows it in place of the generated spine."
     },
     "cover": "Optional path under src/assets/library/ for a hand-supplied cover. Skips the Open Library fetch.",
+    "height": "Optional. How tall the book stands on the shelf: 'tall', 'regular' (the default), 'short' or 'tiny'.",
     "pages": "Optional. Overrides the fetched page count, which sets the book's thickness."
   },
   "books": [
@@ -62,6 +63,7 @@
     },
     {
       "isbn": "9780593237113",
+      "height": "tall",
       "title": "The Cult of We",
       "author": "Brown & Farrell",
       "shelf": "read",
@@ -98,6 +100,7 @@
     },
     {
       "isbn": "9780316055437",
+      "height": "tall",
       "title": "The Goldfinch",
       "author": "Donna Tartt",
       "shelf": "read",
@@ -107,6 +110,7 @@
     },
     {
       "isbn": "9780571270910",
+      "height": "tall",
       "title": "Looking for Trouble",
       "author": "Cowles",
       "shelf": "read",
@@ -120,6 +124,7 @@
     },
     {
       "isbn": "9781982181284",
+      "height": "tall",
       "title": "Elon Musk",
       "author": "Isaacson",
       "shelf": "read",
@@ -138,6 +143,7 @@
     },
     {
       "isbn": "9780061767647",
+      "height": "short",
       "title": "Brave New World",
       "author": "Aldous Huxley",
       "shelf": "read",
@@ -238,6 +244,16 @@
       "rating": null,
       "note": "",
       "pages": 339
+    },
+    {
+      "isbn": "9798893312492",
+      "height": "tiny",
+      "title": "The Knot",
+      "author": "Seth Godin",
+      "shelf": "read",
+      "rating": null,
+      "note": "",
+      "pages": 160
     },
     {
       "isbn": "",
