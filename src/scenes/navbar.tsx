@@ -9,18 +9,16 @@ import {
 } from "react-icons/fa6";
 import Signature from "@/scenes/Signature";
 
-/* every item is its own page: "me" is the home page (the hero), "work",
-   "projects" and "writing" each have a route and are highlighted when on it */
-export type SectionId = "me" | "work" | "projects" | "writing";
+/* every item is its own page: "me" is the home page (the hero) and "writing"
+   has its own route; each is highlighted when on it */
+export type SectionId = "me" | "writing";
 
 const NAV_ITEMS: { id: SectionId; label: string }[] = [
   { id: "me", label: "me" },
-  { id: "work", label: "work" },
-  { id: "projects", label: "projects" },
   { id: "writing", label: "writing" },
 ];
 
-const PAGE_ROUTES: Partial<Record<SectionId, string>> = { me: "/", work: "/work", projects: "/projects", writing: "/writing" };
+const PAGE_ROUTES: Partial<Record<SectionId, string>> = { me: "/", writing: "/writing" };
 
 const CONTACT_ITEMS = [
   {

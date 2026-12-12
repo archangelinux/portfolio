@@ -116,7 +116,7 @@ const WritingPost: React.FC = () => {
       <div className="max-w-[1080px] mx-auto px-6">
         <MobileHeader active="writing" />
 
-        <div className="pt-40 pb-24 mx-auto max-w-[680px] lg:max-w-none lg:grid lg:grid-cols-[1fr_680px_1fr] lg:gap-x-10">
+        <div className="font-serif pt-40 pb-24 mx-auto max-w-[680px] lg:max-w-none lg:grid lg:grid-cols-[1fr_680px_1fr] lg:gap-x-10">
           {/* header + body live in the middle column; toc hangs in the right gutter */}
           <div className="lg:col-start-2">
             <motion.div {...enter(0)}>

@@ -11,8 +11,6 @@ import depthCity from "@/assets/hero2-depth.png";
 import depthPalms from "@/assets/hero3-depth.png";
 import HeroDepth from "@/scenes/HeroDepth";
 import SiteFooter from "@/scenes/SiteFooter";
-import Library from "@/scenes/library";
-import HomePreview from "@/scenes/HomePreview";
 import Signature from "@/scenes/Signature";
 
 const SECTION_IDS: SectionId[] = ["me"];
@@ -40,11 +38,10 @@ const useActiveSection = (): SectionId => {
   return active;
 };
 
-/** Each hero photo is a door into a page. */
-const DOORS = [
-  { src: heroCampus, depth: depthCampus, label: "work", to: "/work" },
-  { src: heroPalms, depth: depthPalms, label: "projects", to: "/projects" },
-  { src: heroCity, depth: depthCity, label: "writing", to: "/writing" },
+const PHOTOS = [
+  { src: heroCampus, depth: depthCampus },
+  { src: heroPalms, depth: depthPalms },
+  { src: heroCity, depth: depthCity },
 ];
 
 const Intro: React.FC = () => (
@@ -88,7 +85,7 @@ const heroTextMotion = (delay: number) => ({
 const App: React.FC = () => {
   const active = useActiveSection();
 
-  // arriving from another route (nav pill on /writing) or via /#work — scroll
+  // arriving from another route (nav pill on /writing) or via a hash — scroll
   // to the requested section once the page has mounted
   const location = useLocation();
   useEffect(() => {
@@ -131,19 +128,17 @@ const App: React.FC = () => {
               </motion.div>
             </div>
             <div className="grid grid-cols-3 grid-rows-[minmax(0,1fr)] gap-5 mt-[5svh] flex-1 min-h-0">
-              {/* each photo is a door: campus → work, palms → projects, city → writing */}
-              {DOORS.map(({ src, depth, label, to }, i) => (
+              {PHOTOS.map(({ src, depth }, i) => (
                 <motion.div key={i} {...heroImgMotion(0.35 + i * 0.14)} className="w-full h-full">
-                  <HeroDepth src={src} depth={depth} label={label} to={to} className="w-full h-full rounded-t-md cursor-pointer" />
+                  <HeroDepth src={src} depth={depth} className="w-full h-full rounded-t-md cursor-pointer" />
                 </motion.div>
               ))}
             </div>
           </div>
 
-          {/* Mobile hero — the collage occupies a short layout slot but draws
-              tall; on scroll the photos ride up over the intro text while
-              shrinking and fading, so the scroll past them stays short */}
-          {/* Mobile hero: intro, then the collage filling the rest of the screen (no scrolling) */}
+          {/* Mobile hero: intro, then the collage filling the rest of the screen (no
+              scrolling). A tap pops a photo the same way a click does on desktop;
+              the hover depth effect is for mouse pointers only. */}
           <div className="md:hidden h-[min(100svh,820px)] flex flex-col pt-40 pb-4">
             <motion.div {...heroTextMotion(0.1)}>
               <Intro />
@@ -151,25 +146,17 @@ const App: React.FC = () => {
             <div className="mt-6 flex-1 min-h-0 flex gap-4">
               <div className="w-[42%] flex flex-col gap-4 min-h-0">
                 <motion.div {...heroImgMotion(0.15)} className="w-full grow-[3] basis-0 min-h-0">
-                  <HeroDepth src={heroCity} depth={depthCity} label="writing" to="/writing" className="w-full h-full rounded-md" />
+                  <HeroDepth src={heroCity} depth={depthCity} className="w-full h-full rounded-md" />
                 </motion.div>
                 <motion.div {...heroImgMotion(0.35)} className="w-full grow-[2] basis-0 min-h-0">
-                  <HeroDepth src={heroCampus} depth={depthCampus} label="work" to="/work" className="w-full h-full rounded-md" />
+                  <HeroDepth src={heroCampus} depth={depthCampus} className="w-full h-full rounded-md" />
                 </motion.div>
               </div>
               <motion.div {...heroImgMotion(0.25)} className="w-[58%] min-h-0">
-                <HeroDepth src={heroPalms} depth={depthPalms} label="projects" to="/projects" className="w-full h-full rounded-md" />
+                <HeroDepth src={heroPalms} depth={depthPalms} className="w-full h-full rounded-md" />
               </motion.div>
             </div>
           </div>
-        </section>
-      </div>
-
-      {/* phones: a peek at each page, then a small bookshelf as the footer */}
-      <div className="md:hidden max-w-[1080px] mx-auto px-6">
-        <HomePreview />
-        <section className="pt-14 border-b border-ink/[0.08]">
-          <Library compact maxScale={0.28} />
         </section>
       </div>
 

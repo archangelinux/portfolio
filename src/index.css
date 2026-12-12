@@ -113,35 +113,11 @@ button,
 }
 
 
-/* ——— hero doors ———
-   Like the Wealthsimple offer cards: a soft dark fade rises from the bottom of
-   the photo, with a clean bold title bottom-left. */
-.hero-door-label {
-  background: linear-gradient(to top, rgba(14, 18, 16, 0.62) 0%, rgba(14, 18, 16, 0.28) 30%, rgba(14, 18, 16, 0) 55%);
-}
-.hero-door-title {
-  font-family: "Inter", -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
-  font-weight: 650;
-  font-size: 24px;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  color: #ffffff;
-}
-@media (hover: none) {
-  .hero-door-label {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .hero-door-title {
-    font-size: 17px;
-  }
-}
-
 /* ——— page titles (work, projects, writing): the hero name's face, smaller ——— */
 .page-title {
-  font-family: var(--font-noto);
-  font-weight: 800;
-  font-size: 26px;
-  letter-spacing: 0.03em;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -0.01em;
   line-height: 1;
 }

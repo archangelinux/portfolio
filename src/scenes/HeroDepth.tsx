@@ -1,9 +1,79 @@
 import React, { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { motion, useAnimationControls } from "framer-motion";
 import pointerCursor from "@/assets/pointer-cursor.svg?url";
 import type { DepthScene } from "./heroDepthScene";
+
+/** One click's bloom: where it happened and the specks it threw. */
+interface Pop {
+  id: number;
+  x: number;
+  y: number;
+  /** motes of light that drift out from the click: direction, distance, size in px */
+  specks: { angle: number; reach: number; size: number }[];
+}
+
+const POP_MS = 1150;
+
+/**
+ * A bloom of white light at the click. Nothing here is drawn as a shape on
+ * top of the photo: the light is blended into it, so the picture's own colours
+ * brighten where it lands, the way a lens flare or a light leak does, and a few
+ * soft motes drift outward and fade.
+ */
+const PopBurst: React.FC<{ pop: Pop }> = ({ pop }) => (
+  <div aria-hidden="true" className="pointer-events-none absolute" style={{ left: pop.x, top: pop.y }}>
+    {/* the wide wash: lifts the photo's own highlights and colour */}
+    <motion.div
+      className="absolute rounded-full"
+      style={{
+        width: 420,
+        height: 420,
+        left: -210,
+        top: -210,
+        mixBlendMode: "overlay",
+        background: "radial-gradient(closest-side, #fff 0%, rgba(255,255,255,0.75) 22%, rgba(255,255,255,0.25) 55%, rgba(255,255,255,0) 100%)",
+      }}
+      initial={{ scale: 0.15, opacity: 0 }}
+      animate={{ scale: [0.15, 1, 1.25], opacity: [0, 1, 0] }}
+      transition={{ duration: POP_MS / 1000, times: [0, 0.25, 1], ease: ["easeOut", "easeInOut"] }}
+    />
+    {/* the hot centre: reads on dark parts of the photo, where the wash alone would not */}
+    <motion.div
+      className="absolute rounded-full"
+      style={{
+        width: 150,
+        height: 150,
+        left: -75,
+        top: -75,
+        mixBlendMode: "screen",
+        background: "radial-gradient(closest-side, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.35) 35%, rgba(255,255,255,0) 100%)",
+      }}
+      initial={{ scale: 0.1, opacity: 0 }}
+      animate={{ scale: [0.1, 1, 1.5], opacity: [0, 0.85, 0] }}
+      transition={{ duration: POP_MS / 1000 * 0.7, times: [0, 0.22, 1], ease: ["easeOut", "easeInOut"] }}
+    />
+    {pop.specks.map((sp, i) => {
+      const rad = (sp.angle * Math.PI) / 180;
+      return (
+        <motion.div
+          key={i}
+          className="absolute rounded-full"
+          style={{
+            width: sp.size,
+            height: sp.size,
+            left: -sp.size / 2,
+            top: -sp.size / 2,
+            mixBlendMode: "screen",
+            background: "radial-gradient(closest-side, #fff 0%, rgba(255,255,255,0.6) 45%, rgba(255,255,255,0) 100%)",
+          }}
+          initial={{ x: Math.cos(rad) * 10, y: Math.sin(rad) * 10, opacity: 0, scale: 0.4 }}
+          animate={{ x: Math.cos(rad) * sp.reach, y: Math.sin(rad) * sp.reach - 8, opacity: [0, 0.95, 0], scale: [0.4, 1, 0.7] }}
+          transition={{ duration: POP_MS / 1000, times: [0, 0.3, 1], ease: [0.2, 0.7, 0.3, 1], delay: 0.02 * i }}
+        />
+      );
+    })}
+  </div>
+);
 
 /**
  * A hero photo that turns into a little 3D world on hover (see
@@ -13,29 +83,30 @@ import type { DepthScene } from "./heroDepthScene";
  * hidden once it has sprung back flat. A green pointing-hand cursor marks it as
  * interactive. Desktop pointers only; nothing moves until you hover, and
  * reduced motion keeps the photo still.
+ *
+ * Clicking pops it: a bloom of white light blended into the photo at the pointer while the picture bulges
+ * toward the click and springs back, all inside the photo's fixed frame.
  */
-/** Also a door: hovering shows the page name; clicking ripples, the photo grows to fill the screen, and that page opens. */
-const HeroDepth: React.FC<{ src: string; depth: string; label: string; to: string; className?: string }> = ({ src, depth, label, to, className = "" }) => {
-  const navigate = useNavigate();
-  const [hover, setHover] = useState(false);
-  // where the ripple starts (the click, or the photo's centre from the keyboard)
-  const [opening, setOpening] = useState<{ x: number; y: number } | null>(null);
-  const open = (at?: { x: number; y: number }) => {
-    if (opening || !boxRef.current) return;
-    const b = boxRef.current.getBoundingClientRect();
-    setOpening(at ?? { x: b.left + b.width / 2, y: b.top + b.height / 2 });
-    window.setTimeout(() => navigate(to), 700);
+const HeroDepth: React.FC<{ src: string; depth: string; className?: string }> = ({ src, depth, className = "" }) => {
+  const [pops, setPops] = useState<Pop[]>([]);
+  const popId = useRef(0);
+  const squash = useAnimationControls();
+  const [origin, setOrigin] = useState("50% 50%");
+  const pop = (x: number, y: number) => {
+    const id = popId.current++;
+    const base = Math.random() * 360;
+    const specks = Array.from({ length: 7 }, (_, k) => ({
+      angle: base + (360 / 7) * k + (Math.random() - 0.5) * 40,
+      reach: 45 + Math.random() * 85,
+      size: 5 + Math.random() * 9,
+    }));
+    setPops((ps) => [...ps, { id, x, y, specks }]);
+    window.setTimeout(() => setPops((ps) => ps.filter((p) => p.id !== id)), POP_MS + 150);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setOrigin(`${x}px ${y}px`);
+      void squash.start({ scale: [1, 1.05, 1.008, 1.018, 1], transition: { duration: 0.7, times: [0, 0.22, 0.52, 0.76, 1], ease: "easeOut" } });
+    }
   };
-  // the wave's final radius: past the farthest screen corner from where it
-  // starts, with room to spare, so its slow last stretch is all off screen
-  // (the photos run to the bottom edge, so any corner left uncovered shows them)
-  const reach = opening
-    ? 2.2 * Math.max(
-        ...[[0, 0], [window.innerWidth, 0], [0, window.innerHeight], [window.innerWidth, window.innerHeight]].map(([cx, cy]) =>
-          Math.hypot(cx - opening.x, cy - opening.y)
-        )
-      )
-    : 0;
   const boxRef = useRef<HTMLDivElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<Promise<DepthScene> | null>(null);
@@ -73,7 +144,6 @@ const HeroDepth: React.FC<{ src: string; depth: string; label: string; to: strin
       className={`relative overflow-hidden ${className}`}
       style={{ cursor: `url("${pointerCursor}") 11 4, pointer` }}
       onPointerEnter={() => {
-        setHover(true);
         if (enabled()) setActive(true);
       }}
       onPointerMove={(e) => {
@@ -82,76 +152,29 @@ const HeroDepth: React.FC<{ src: string; depth: string; label: string; to: strin
         scene()?.then((s) => s.pointer({ clientX, clientY }));
       }}
       onPointerLeave={() => {
-        setHover(false);
         sceneRef.current?.then((s) => s.pointer(null));
       }}
       // the canvas stays visible while springing back flat; the scene hides it once settled
       onClick={(e) => {
-        if (enabled()) {
-          const { clientX, clientY } = e;
-          scene()?.then((s) => s.click({ clientX, clientY }));
-        }
-        // let the photo's own ripple start, then ripple out across the page
-        const at = { x: e.clientX, y: e.clientY };
-        window.setTimeout(() => open(at), enabled() ? 200 : 0);
-      }}
-      role="link"
-      aria-label={label}
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          open();
-        }
+        const { clientX, clientY } = e;
+        if (enabled()) scene()?.then((s) => s.click({ clientX, clientY }));
+        const box = e.currentTarget.getBoundingClientRect();
+        pop(clientX - box.left, clientY - box.top);
       }}
     >
+      {/* the picture bulges toward the click inside its frame; the frame itself
+          never changes size, and the scale never drops below 1, so no gap opens at its edges */}
+      <motion.div animate={squash} className="relative w-full h-full" style={{ transformOrigin: origin }}>
       <img src={src} alt="" className="w-full h-full object-cover" draggable={false} />
       <div
         ref={layerRef}
         aria-hidden="true"
         className={`absolute inset-0 ${active ? "opacity-100" : "opacity-0"}`}
       />
-      {/* the page name and a quiet line, bottom-left over a soft fade; always shown on touch screens */}
-      <div
-        className={`hero-door-label pointer-events-none absolute inset-0 flex flex-col justify-end p-5 transition-[opacity,transform] duration-300 ease-out ${
-          hover ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1.5"
-        }`}
-      >
-        <span className="hero-door-title">{label}</span>
-      </div>
-      {opening &&
-        createPortal(
-          // the click ripples out across the whole screen: two faint rings run
-          // ahead of a white wave that washes the page clean, then the new page fades in
-          <div className="fixed inset-0 z-[100] pointer-events-none overflow-hidden" aria-hidden="true">
-            {[0, 0.09].map((delay, k) => (
-              <motion.span
-                key={k}
-                className="absolute rounded-full border border-white/70"
-                style={{ left: opening.x, top: opening.y, width: 40, height: 40, marginLeft: -20, marginTop: -20 }}
-                initial={{ scale: 0, opacity: 0.9 }}
-                animate={{ scale: reach / 20, opacity: 0 }}
-                transition={{ duration: 0.75, delay, ease: [0.2, 0.7, 0.3, 1] }}
-              />
-            ))}
-            {/* finishes the wash: a circle always reaches the screen's
-                corners last, and the photos run into the bottom ones */}
-            <motion.span
-              className="absolute inset-0 bg-white"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.14, delay: 0.24, ease: "linear" }}
-            />
-            <motion.span
-              className="absolute rounded-full bg-white"
-              style={{ left: opening.x, top: opening.y, width: 40, height: 40, marginLeft: -20, marginTop: -20 }}
-              initial={{ scale: 0 }}
-              animate={{ scale: reach / 20 }}
-              transition={{ duration: 0.7, delay: 0.12, ease: [0.55, 0, 0.3, 1] }}
-            />
-          </div>,
-          document.body
-        )}
+      </motion.div>
+      {pops.map((p) => (
+        <PopBurst key={p.id} pop={p} />
+      ))}
     </div>
   );
 };

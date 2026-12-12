@@ -38,7 +38,7 @@ const WritingIndex: React.FC = () => {
       <div className="max-w-[1080px] mx-auto px-6">
         <MobileHeader active="writing" />
 
-        <main className="pt-40 pb-24">
+        <main className="pt-40 pb-24 font-serif">
           <motion.header {...fade(0)} className="mb-12 md:mb-16">
             <h1 className="page-title">
               writing
