@@ -13,6 +13,7 @@ import HeroDepth from "@/scenes/HeroDepth";
 import SiteFooter from "@/scenes/SiteFooter";
 import Library from "@/scenes/library";
 import HomePreview from "@/scenes/HomePreview";
+import Signature from "@/scenes/Signature";
 
 const SECTION_IDS: SectionId[] = ["me"];
 
@@ -63,10 +64,10 @@ const Intro: React.FC = () => (
         <span className="text-acc-blue font-semibold">sociotechnical systems</span>
       </li>
       <li className="pl-4 relative">
-        <span className="absolute left-0.5">•</span>betting on and building for the
-        future of{" "}
-        <span className="text-acc-red font-semibold">physical intelligence</span> and{" "}
-        <span className="text-acc-crimson font-semibold">mobility</span>
+        <span className="absolute left-0.5">•</span>becoming a generalist, working in{" "}
+        <span className="text-acc-red font-semibold">AI infra</span>,{" "}
+        <span className="text-acc-green font-semibold">fintech</span>, and{" "}
+        <span className="text-acc-crimson font-semibold">computer vision</span>
       </li>
     </ul>
   </div>
@@ -121,9 +122,9 @@ const App: React.FC = () => {
             <div className="grid grid-cols-[auto_1fr] gap-[calc(var(--hero-u)*33)] items-end">
               <motion.h1
                 {...heroTextMotion(0.1)}
-                className="font-noto text-[length:var(--hero-name-fs)] font-extrabold tracking-[0.03em] leading-none whitespace-nowrap -mb-1"
+                className="text-[length:var(--hero-name-fs)] leading-none"
               >
-                Angelina Wang
+                <Signature className="block h-[2.5em] w-auto -mb-[0.4em]" weight={2.5} />
               </motion.h1>
               <motion.div {...heroTextMotion(0.25)}>
                 <Intro />

@@ -7,6 +7,7 @@ import {
   FaXTwitter,
   FaRegEnvelope,
 } from "react-icons/fa6";
+import Signature from "@/scenes/Signature";
 
 /* every item is its own page: "me" is the home page (the hero), "work",
    "projects" and "writing" each have a route and are highlighted when on it */
@@ -164,8 +165,8 @@ export const MobileHeader: React.FC<{ active: SectionId }> = ({ active }) => {
           </a>
         ))}
       </div>
-      <h1 className="font-noto text-[22px] font-extrabold tracking-[0.03em] leading-none">
-        Angelina Wang
+      <h1 className="leading-none">
+        <Signature className="block h-[50px] w-auto" weight={4.5} />
       </h1>
     </div>
   </header>
