@@ -10,9 +10,9 @@ had lost it probably at PAC
 But it wasn't found in the lost & found
 Because I suppose no one found it
 Maybe with it I'd lost my mind too
-With a few other things he bought off Temu
+With a few other things bought off Temu
 
-That was still my favourite one to wear even after i stopped thinking about him
+That was still my favourite one to wear even after i stopped thinking within my Overton window of girlhood
 It helped me think with more clarity, actually
 Like the ribbon Violet used in A Series of Unfortunate Events.
 

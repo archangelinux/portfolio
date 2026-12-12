@@ -94,14 +94,6 @@ const WritingIndex: React.FC = () => {
                                 {p.tags.length > 0 && ` · ${p.tags.join(", ")}`}
                               </span>
                             </span>
-                            {p.thumbnail && (
-                              <img
-                                src={p.thumbnail}
-                                alt=""
-                                loading="lazy"
-                                className="shrink-0 mt-1 w-[84px] md:w-[120px] aspect-[4/3] rounded-md object-cover ring-1 ring-ink/[0.06] transition-opacity duration-300 group-hover:opacity-85"
-                              />
-                            )}
                           </span>
                           <span className="hidden md:flex items-center gap-1.5 text-[10.5px] text-faint whitespace-nowrap">
                             <span className="px-1.5 h-[16px] inline-flex items-center rounded-full bg-card">
