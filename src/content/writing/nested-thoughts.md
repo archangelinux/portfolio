@@ -17,7 +17,7 @@ It helped me think with more clarity, actually
 Like the ribbon Violet used in A Series of Unfortunate Events.
 
 It was metal, semi serpentine, and the perfect size
-I had blindly put in his cart, a minor pleasant surprise
+I had blindly put in the cart, a minor pleasant surprise
 For someone with no expectations, and not even much hair at the time
 Not enough to be held up.
 
