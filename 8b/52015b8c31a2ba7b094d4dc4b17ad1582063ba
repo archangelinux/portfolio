@@ -1,0 +1,37 @@
+src/scenes/library.css
+  s_87a04240af56d9::t_878f8a2191707b 97-98
+src/writing/WritingIndex.tsx
+  s_87a04240af56d9::t_88a933eef13b31 41
+src/App.tsx
+  s_87a04240af56d9::t_35297217912940 41-44,131,133
+  s_87a04240af56d9::t_1bda6710905ae9 88,139
+  s_87a04240af56d9::t_20612490c8bf60 140-141,149,152,156
+src/scenes/navbar.tsx
+  s_87a04240af56d9::t_35297217912940 12-14,21
+src/index.css
+  s_87a04240af56d9::t_878f8a2191707b 118-121
+src/writing/WritingPost.tsx
+  s_87a04240af56d9::t_88a933eef13b31 119
+src/scenes/HeroDepth.tsx
+  s_87a04240af56d9::t_cbe8950be0d767 2,7-10,13-14,16-17,22,77,86,90-93,95-97,102,104-105,108,159-162,175-177
+  s_87a04240af56d9::t_f6190004bf38e5 6,11-12,18-21,23-37,39-52,54-71,73-76,87,98-101,103,107
+  s_87a04240af56d9::t_c54c8c31cb08bc 15,38,53
+  s_87a04240af56d9::t_faae2638cb36f9 72
+  s_87a04240af56d9::t_004a6b36c26518 88,94,106,165-167,174
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8b52015b8c31a2ba7b094d4dc4b17ad1582063ba",
+  "prompts": {},
+  "sessions": {
+    "s_87a04240af56d9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7e8aa8f4-ec2a-4ed8-badb-59dea2ee85ef",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "archangelinux <mthrange@gmail.com>"
+    }
+  }
+}
