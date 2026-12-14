@@ -14,9 +14,7 @@ const frontmatter = `---
 title: llm-inference-by-parts, Part 1
 description: A from-scratch transformer inference engine and serving layer for GPT-2 and Qwen3, built and benchmarked one mechanism at a time.
 date: 2026-10-03
-tags: [ml, inference, pytorch, cuda]
-kind: essay
-draft: true
+kind: note
 ---`;
 
 const mediaDir = resolve(root, "public/writing", slug);
@@ -36,7 +34,10 @@ const rewrite = (path) => {
 };
 
 // title comes from the frontmatter here, so drop GUIDE.md's own `# ` heading
-const guide = readFileSync(resolve(repo, "GUIDE.md"), "utf8").replace(/^# .*\n+/, "");
+// the dashboard video stays in the repo's guide and is left out of the post
+const guide = readFileSync(resolve(repo, "GUIDE.md"), "utf8")
+  .replace(/^# .*\n+/, "")
+  .replace(/^<video\b[^>]*><\/video>\n+/gm, "");
 
 // leave fenced code blocks alone; only rewrite paths in prose
 const body = guide

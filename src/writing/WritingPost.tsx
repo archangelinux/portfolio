@@ -12,7 +12,7 @@ import "./writing.css";
 const KIND_LABEL: Record<PostKind, string> = {
   essay: "essay",
   note: "note",
-  poem: "poem",
+  freeform: "freeform",
 };
 
 interface TocItem {
@@ -131,7 +131,10 @@ const WritingPost: React.FC = () => {
 
             <motion.header {...enter(0.08)} className="mt-8">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-mute">
-                <span className="px-1.5 h-[16px] inline-flex items-center rounded-full bg-card text-ink/70">
+                <span
+                  data-post-kind={post.kind}
+                  className="wr-kind px-1.5 h-[16px] inline-flex items-center rounded-full"
+                >
                   {KIND_LABEL[post.kind]}
                 </span>
                 {post.date && <span>{formatDate(post.date)}</span>}
@@ -168,7 +171,7 @@ const WritingPost: React.FC = () => {
             )}
 
             <motion.article {...enter(0.16)} className="mt-10">
-              <Markdown source={post.body} className={post.lines ? "wr-poem" : undefined} />
+              <Markdown source={post.body} className={post.lines ? "wr-lines" : undefined} />
             </motion.article>
 
             <motion.footer

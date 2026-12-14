@@ -1,0 +1,21 @@
+---
+title: On Giving Freely
+date: 2026-12-14
+kind: essay
+---
+
+At the end of my senior year of high school, after graduation, I stopped by to say goodbye to my Computer Engineering teacher. I ended up staying to help him clean up the lab when he gave me some advice I never expected from a teacher. I was concentrating on hauling old PCs across the classroom with another volunteer when he broke the silence to tell me that I was generous and helpful, but to watch out for people who would take advantage of this as I went on to university and work.
+
+I'd heard this one before, from my inner monologue and from both the angel and the devil on my shoulder. My teacher pointed out that it would serve me well in my career, and that people at work would really appreciate such deeds, but that I should be careful, because society isn't always so nice.
+
+If chucking that PC across the room could have shown society that my willingness to help indeed came from my own will, I would've done it. But I was also willing to take this chance to pause and re-evaluate these values. Since then, revisiting them has only made me more confident in helping others.
+
+Throughout high school, it was established that anything offered to others could make one "less competitive" in a very competitive program. But if that same culture was what made people stressed and unhappy, then weighing it against my one life to live, I didn't see a serious risk in accepting the tradeoff and sharing my notes or helping people with their projects. I was also encouraged by the openness and generosity I received whenever I asked others for help. Helping was sometimes a part of learning, too. There were even times it led to unexpected adventures and opportunities. Maybe giving back was also a self-righteous act, or the default behaviour of an only child raised under a lot of scrutiny. Regardless, I knew it strengthened something I valued deeply, above almost anything else: my friendships.
+
+It's fair to question selfless acts, especially in a world where they can be seen as "not smart", and among a class of people who aren't expected to divest themselves of their money or time. My love language, both giving and receiving, has become mostly acts of service. It helps to use the term "love language" here, because I see the organic motivation to serve in romantic or familial relationships as transferable to platonic ones, too. My take is that understanding your own motivations is a way of looking after yourself before looking after others. We are each best positioned to understand what drives our actions and what we're willing to give up for them. I believe you can avoid being careless while being carefree, without overthinking every favour. In practice, that means having boundaries and communicating them clearly. Being willing to help is a choice, not an obligation.
+
+I've learned that it's important to be grounded in your "why". What keeps you going? What inspires you to offer? To me, building strong relationships with loved ones, friends, and coworkers means hardly thinking about transactionalism in the first place. Perhaps the fact that giving enriches your own life doesn't take away from what it gives to others. In the workplace, I see it as working towards a shared goal. At school, I see it as a collective exchange of knowledge or advocacy. Sometimes it takes the form of initiative, and other times inclusion and accommodation. Is serving others to feel good about yourself and strengthening your own values selfish, or is serving others the result of the values you've come to hold and let shape who you are? Let that be mutually inclusive.
+
+There will be people who are inclined to take advantage, but give this possibility no more attention than it deserves. It is enough to recognize that their interpretation will affect the nature of the relationship, and rightly so: relationships are, after all, bidirectional. It doesn't mean you have to abandon your disposition towards generosity, but it does mean you can reconsider how much of yourself you're willing to give to someone who receives it unfavourably. When someone gives because of who they want to be, and has command over when to give, being taken advantage of is no longer a deciding factor in whether they help.
+
+Stay grounded and give freely.

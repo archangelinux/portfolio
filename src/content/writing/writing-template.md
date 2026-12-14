@@ -2,7 +2,6 @@
 title: How to write a post here
 description: A living style sheet for this section. Every block you can use, and the markdown that produces it.
 date: 2026-09-06
-tags: [meta, template]
 kind: note
 draft: true
 ---
@@ -24,7 +23,7 @@ description: One or two sentences. Shown on the index and under the title.
 date: 2026-09-03            # ordering + display
 updated: 2026-09-05         # optional
 tags: [finance, co-op]      # optional
-kind: essay                 # essay | note | poem  (default: note)
+kind: essay                 # essay | note | freeform  (default: note)
 thumbnail: my-post.png      # optional; file in src/assets
 draft: true                 # optional; hidden in production
 ---

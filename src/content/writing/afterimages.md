@@ -1,7 +1,7 @@
 ---
 title: afterimages
 date: 2026-09-22
-kind: poem
+kind: freeform
 ---
 
 can we rewrite the news

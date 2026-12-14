@@ -1,6 +1,6 @@
 ---
 title: A few of my favourite things
-kind: note
+kind: freeform
 lines: true
 ---
 

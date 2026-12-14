@@ -10,14 +10,14 @@ import "./writing.css";
 const KIND_LABEL: Record<PostKind, string> = {
   essay: "essay",
   note: "note",
-  poem: "poem",
+  freeform: "freeform",
 };
 
 const FILTERS: { id: PostKind | "all"; label: string }[] = [
   { id: "all", label: "all" },
   { id: "essay", label: "essays" },
   { id: "note", label: "notes" },
-  { id: "poem", label: "poems" },
+  { id: "freeform", label: "freeform" },
 ];
 
 const fade = (i: number) => ({
@@ -44,17 +44,30 @@ const WritingIndex: React.FC = () => {
               writing
             </h1>
             <div className="mt-5 flex items-center gap-1.5">
-              {FILTERS.map((f) => (
-                <button
-                  key={f.id}
-                  onClick={() => setFilter(f.id)}
-                  className={`text-[11px] leading-none h-[20px] px-2.5 rounded-full transition-colors duration-300 ${
-                    filter === f.id ? "bg-pill text-ink" : "text-mute hover:bg-pill-faint hover:text-ink"
-                  }`}
-                >
-                  {f.label}
-                </button>
-              ))}
+              {FILTERS.map((f) =>
+                f.id === "all" ? (
+                  <button
+                    key={f.id}
+                    onClick={() => setFilter(f.id)}
+                    aria-pressed={filter === f.id}
+                    className={`text-[11px] leading-none h-[20px] px-2.5 rounded-full transition-colors duration-300 ${
+                      filter === f.id ? "bg-pill text-ink" : "text-mute hover:bg-pill-faint hover:text-ink"
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ) : (
+                  <button
+                    key={f.id}
+                    onClick={() => setFilter(f.id)}
+                    aria-pressed={filter === f.id}
+                    data-post-kind={f.id}
+                    className="wr-kind-filter text-[11px] leading-none h-[20px] px-2.5 rounded-full transition-colors duration-300"
+                  >
+                    {f.label}
+                  </button>
+                ),
+              )}
             </div>
           </motion.header>
 
@@ -90,13 +103,19 @@ const WritingIndex: React.FC = () => {
                                 </span>
                               )}
                               <span className="md:hidden block mt-1.5 text-[10.5px] text-faint">
-                                {KIND_LABEL[p.kind]} · {p.readingMinutes} min
+                                <span data-post-kind={p.kind} className="wr-kind-text">
+                                  {KIND_LABEL[p.kind]}
+                                </span>{" "}
+                                · {p.readingMinutes} min
                                 {p.tags.length > 0 && ` · ${p.tags.join(", ")}`}
                               </span>
                             </span>
                           </span>
                           <span className="hidden md:flex items-center gap-1.5 text-[10.5px] text-faint whitespace-nowrap">
-                            <span className="px-1.5 h-[16px] inline-flex items-center rounded-full bg-card">
+                            <span
+                              data-post-kind={p.kind}
+                              className="wr-kind px-1.5 h-[16px] inline-flex items-center rounded-full"
+                            >
                               {KIND_LABEL[p.kind]}
                             </span>
                             {p.readingMinutes} min

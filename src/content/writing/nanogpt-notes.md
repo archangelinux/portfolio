@@ -2,7 +2,6 @@
 title: Karpathy's NanoGPT tutorial
 description: Notes from building a GPT from scratch, from tokenizing Shakespeare to self-attention, multi-head attention and transformer blocks.
 date: 2026-08-25
-tags: [ml, transformers, pytorch]
 kind: note
 ---
 

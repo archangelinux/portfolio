@@ -8,19 +8,19 @@
  * ---
  * title: Finance in practice
  * description: A running journal from my Wealthsimple term.
- * date: 2026-09-03          # ISO date; used for ordering + display. Optional: an undated post is listed last
+ * date: 2026-09-03          # ISO date; used for ordering + display. Optional: an undated post is listed first
  * updated: 2026-09-05       # optional
  * tags: [finance, co-op]    # optional
- * kind: essay               # optional: essay | note | poem (default note)
+ * kind: essay               # optional: essay | note | freeform (default note)
  * thumbnail: my-post.png   # optional: image filename in src/assets
- * lines: true               # optional: keep every source line as a line on the page (always on for poems)
+ * lines: true               # optional: keep every source line as a line on the page (always on for freeform)
  * draft: true               # optional: hidden in production builds
  * ---
  *
  * The URL slug is the filename (e.g. `finance-in-practice.md` → /writing/finance-in-practice).
  */
 
-export type PostKind = "essay" | "note" | "poem";
+export type PostKind = "essay" | "note" | "freeform";
 
 export interface PostMeta {
   slug: string;
@@ -90,7 +90,7 @@ const toPost = (path: string, src: string): Post => {
   const { data, body } = parseFrontmatter(src);
   const words = body.replace(/```[\s\S]*?```/g, "").split(/\s+/).filter(Boolean).length;
   const tags = Array.isArray(data.tags) ? (data.tags as string[]) : [];
-  const kind = (["essay", "note", "poem"] as const).find((k) => k === data.kind) ?? "note";
+  const kind = (["essay", "note", "freeform"] as const).find((k) => k === data.kind) ?? "note";
   return {
     slug,
     title: typeof data.title === "string" ? data.title : slug,
@@ -100,7 +100,7 @@ const toPost = (path: string, src: string): Post => {
     tags,
     kind,
     draft: data.draft === true,
-    lines: kind === "poem" || data.lines === true,
+    lines: kind === "freeform" || data.lines === true,
     thumbnail: typeof data.thumbnail === "string" ? assetUrls[`../assets/${data.thumbnail}`] : undefined,
     readingMinutes: Math.max(1, Math.round(words / wordsPerMinute)),
     body,
@@ -110,7 +110,8 @@ const toPost = (path: string, src: string): Post => {
 export const posts: Post[] = Object.entries(raw)
   .map(([path, src]) => toPost(path, src))
   .filter((p) => import.meta.env.DEV || !p.draft)
-  .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  // undated posts first, then newest to oldest
+  .sort((a, b) => (!a.date !== !b.date ? (a.date ? 1 : -1) : a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 
 export const getPost = (slug: string): Post | undefined => posts.find((p) => p.slug === slug);
 

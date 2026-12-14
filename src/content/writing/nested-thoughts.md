@@ -2,7 +2,7 @@
 title: Nested thoughts
 description: Written over the course of several weeks and its events.
 date: 2026-11-30
-kind: poem
+kind: freeform
 ---
 
 I want my claw clip back

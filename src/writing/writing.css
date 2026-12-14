@@ -30,7 +30,7 @@
   margin-top: 1.15em;
 }
 /* free verse: every line of a stanza in the source is a line on the page */
-.wr-poem p {
+.wr-lines p {
   white-space: pre-line;
 }
 /* a paragraph that is only bold text labels the list under it: more space above, little below */
@@ -649,4 +649,30 @@
 .wr-toc a[data-active="true"] {
   color: var(--color-ink);
   border-left-color: var(--color-ink);
+}
+
+/* — post kinds: one accent each, shared by the index filters, the index chips and the post header — */
+[data-post-kind="essay"] { --k: var(--color-acc-crimson); }
+[data-post-kind="note"] { --k: var(--color-acc-gold); }
+[data-post-kind="freeform"] { --k: var(--color-acc-orange); }
+
+/* accent darkened towards ink so 10–11px labels stay readable on the tint */
+.wr-kind {
+  color: color-mix(in srgb, var(--k) 72%, var(--color-ink));
+  background: color-mix(in srgb, var(--k) 14%, #fff);
+}
+.wr-kind-text {
+  color: color-mix(in srgb, var(--k) 72%, var(--color-ink));
+}
+/* kind filters: outlined in the kind's accent, filled with its tint when selected */
+.wr-kind-filter {
+  color: color-mix(in srgb, var(--k) 72%, var(--color-ink));
+  border: 1px solid color-mix(in srgb, var(--k) 28%, #fff);
+}
+.wr-kind-filter:hover {
+  background: color-mix(in srgb, var(--k) 8%, #fff);
+}
+.wr-kind-filter[aria-pressed="true"] {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--k) 18%, #fff);
 }

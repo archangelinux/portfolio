@@ -2,9 +2,7 @@
 title: llm-inference-by-parts, Part 1
 description: A from-scratch transformer inference engine and serving layer for GPT-2 and Qwen3, built and benchmarked one mechanism at a time.
 date: 2026-10-03
-tags: [ml, inference, pytorch, cuda]
-kind: essay
-draft: true
+kind: note
 ---
 <!-- generated from llm-inference/GUIDE.md by scripts/sync-guide.mjs; edit there -->
 
@@ -32,9 +30,9 @@ A **serving layer** connects the engine to users. When you send a message in Cha
 
 ---
 
-In retrospect, basic inference optimization almost naturally chains into an intuitive implementation order, since most techniques exist to fix a specific bottleneck that a previous one might have exposed. I think that makes it easy to build knowledge quickly without getting overwhelmed and thinking you need to figure out everything all at once, or even plan things out too much.
+In retrospect, basic inference optimization almost naturally chains into an intuitive implementation order, since most techniques exist to fix a specific bottleneck that a previous one might have exposed.
 
-Even when it unfolds "in a different order", you have enough context to judge and implement with intent. E.g. I implemented my int8 quantization before CUDA graphing which resulted in practically no speedup. But that's one way to learn why CUDA graphing is important (to remove the launch overhead), so you then go about making up for it without having lost the plot.
+I didn't follow that order exactly, either. I implemented int8 quantization before CUDA graphing, which resulted in practically no speedup. Working out why taught me what CUDA graphing is for (removing the launch overhead), and I could add it next without having lost the plot.
 
 I found it helpful to implement the more naive approaches first to better understand how and why the alternatives I'd end with perform better, and what and by how much each mechanism optimizes.
 
@@ -643,8 +641,6 @@ uvicorn server.app:app --port 8000
 ```
 
 Then open http://localhost:8000 and pick GPT-2 or Qwen3-0.6B from the dropdown. Qwen3 needs a few more GB of memory and takes longer to start. To load only GPT-2, start the server with `MODELS=gpt2` in front of the command. Click run twice, because the first run includes compiling GPU kernels.
-
-<video src="/writing/llm-inference-by-parts/llm-dashboard.mp4" controls muted loop playsinline width="100%"></video>
 
 <details>
 <summary><b>Why isn't cached faster than naive, and why is continuous slower than static?</b></summary>

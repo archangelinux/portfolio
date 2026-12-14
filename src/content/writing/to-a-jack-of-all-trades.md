@@ -2,7 +2,6 @@
 title: To a Jack of All Trades
 description: On optionality, curiosity and what holds us back from mastery of one.
 date: 2026-10-01
-tags: [life, career, learning]
 kind: essay
 thumbnail: to-a-jack-of-all-trades-thumbnail.png
 ---
