@@ -1,0 +1,56 @@
+src/writing/posts.ts
+  s_925b11a551db5c::t_2c91416544762d 11,113-114
+  s_925b11a551db5c::t_32c55b0861c231 14,16,23,93,103
+src/writing/WritingIndex.tsx
+  s_925b11a551db5c::t_32c55b0861c231 13,20
+  s_925b11a551db5c::t_641c97d3a0bca4 47-64,66-70,106-109,115-118
+  s_925b11a551db5c::t_431d83ece74ebe 65
+src/content/writing/on-giving-freely.md
+  s_925b11a551db5c::t_a3c8e32580e448 1-21
+src/content/writing/afterimages.md
+  s_925b11a551db5c::t_32c55b0861c231 4
+src/content/writing/a-few-of-my-favourite-things.md
+  s_925b11a551db5c::t_32c55b0861c231 3
+src/content/writing/nested-thoughts.md
+  s_925b11a551db5c::t_32c55b0861c231 5
+src/writing/WritingPost.tsx
+  s_925b11a551db5c::t_32c55b0861c231 15,174
+  s_925b11a551db5c::t_641c97d3a0bca4 134-137
+src/content/writing/writing-template.md
+  s_925b11a551db5c::t_32c55b0861c231 26
+src/content/writing/llm-inference-by-parts.md
+  s_925b11a551db5c::t_cd2633fc8f73e2 33,35
+  s_925b11a551db5c::t_870936970a1232 5
+src/writing/writing.css
+  s_925b11a551db5c::t_e845476ba570f1 655-657
+  s_925b11a551db5c::t_32c55b0861c231 33
+  s_925b11a551db5c::t_431d83ece74ebe 667-669
+  s_925b11a551db5c::t_62f6c77303d219 670,676
+  s_925b11a551db5c::t_641c97d3a0bca4 653-654,658-666,671-675,677-678
+scripts/sync-guide.mjs
+  s_98da6d49b926b0::t_bc3e6f92fa3f48 17,37-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e1d47dcf3c2be6a04b32e39c1b9464e7ca1d4b54",
+  "prompts": {},
+  "sessions": {
+    "s_925b11a551db5c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b033a9ca-6ed0-4fca-adaa-d655bf1d5683",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "archangelinux <mthrange@gmail.com>"
+    },
+    "s_98da6d49b926b0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "399a7d40-50be-4934-b32a-4c9f50d4bf0a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "archangelinux <mthrange@gmail.com>"
+    }
+  }
+}
