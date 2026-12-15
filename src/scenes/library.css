@@ -21,6 +21,34 @@
   transform-style: preserve-3d;
 }
 
+/* The footer shelf: books and radio in one row that scrolls sideways when it is
+   wider than the column. A scrolling box clips, and an open cover comes
+   forward past the row's own box, so the box is padded above and below (and
+   pulled back by the same amounts, leaving the layout where it was). The
+   vanishing point is set in px so the padding doesn't move it. */
+.library-scroll {
+  --pad-top: 90px;
+  --pad-bottom: 80px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-top: var(--pad-top);
+  padding-bottom: var(--pad-bottom);
+  margin-top: calc(-1 * var(--pad-top));
+  margin-bottom: calc(-1 * var(--pad-bottom));
+  perspective-origin: 50% calc(var(--pad-top) - 25px);
+  scrollbar-width: none;
+}
+.library-scroll::-webkit-scrollbar {
+  display: none;
+}
+.library-scroll .books {
+  flex: none;
+  max-width: none;
+  /* an open book comes forward over the radio beside the shelf, never behind it */
+  position: relative;
+  z-index: 1;
+}
+
 /* ——— book ——— */
 .book {
   position: relative;

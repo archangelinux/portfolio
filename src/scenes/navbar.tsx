@@ -18,6 +18,20 @@ const NAV_ITEMS: { id: SectionId; label: string }[] = [
   { id: "writing", label: "writing" },
 ];
 
+/* the width from which a page shows the desktop nav; below it, the mobile
+   header. A page picks the first width at which the fixed nav clears its text. */
+export type NavFrom = "md" | "postnav" | "lg";
+const DESKTOP_FLEX: Record<NavFrom, string> = {
+  md: "hidden md:flex",
+  postnav: "hidden postnav:flex",
+  lg: "hidden lg:flex",
+};
+const MOBILE_ONLY: Record<NavFrom, string> = {
+  md: "md:hidden",
+  postnav: "postnav:hidden",
+  lg: "lg:hidden",
+};
+
 const PAGE_ROUTES: Partial<Record<SectionId, string>> = { me: "/", writing: "/writing" };
 
 const CONTACT_ITEMS = [
@@ -70,10 +84,10 @@ const useNavTo = () => {
 
 /* Left menu — each pill grows from the screen edge and hugs its own label,
    so the right edge is jagged; current = darker, hover = fainter */
-export const SideNav: React.FC<{ active: SectionId }> = ({ active }) => {
+export const SideNav: React.FC<{ active: SectionId; from?: NavFrom }> = ({ active, from = "md" }) => {
   const scrollTo = useNavTo();
   return (
-  <nav className="hidden md:flex fixed top-[34px] left-0 z-50 flex-col items-start gap-[5px]">
+  <nav className={`${DESKTOP_FLEX[from]} fixed top-[34px] left-0 z-50 flex-col items-start gap-[5px]`}>
     {NAV_ITEMS.map((item, i) => (
       <motion.button
         key={item.id}
@@ -99,8 +113,8 @@ export const SideNav: React.FC<{ active: SectionId }> = ({ active }) => {
 };
 
 /* Right contact rail — labels pull out smoothly from behind the icons on hover */
-export const ContactRail: React.FC = () => (
-  <div className="hidden md:flex fixed top-[34px] right-12 z-50 flex-col items-end gap-[5px]">
+export const ContactRail: React.FC<{ from?: NavFrom }> = ({ from = "md" }) => (
+  <div className={`${DESKTOP_FLEX[from]} fixed top-[34px] right-12 z-50 flex-col items-end gap-[5px]`}>
     {CONTACT_ITEMS.map((item, i) => (
       <motion.a
         key={item.aria}
@@ -131,10 +145,10 @@ export const ContactRail: React.FC = () => (
 );
 
 /* Mobile header — stacked pills top-left, icons + name top-right */
-export const MobileHeader: React.FC<{ active: SectionId }> = ({ active }) => {
+export const MobileHeader: React.FC<{ active: SectionId; from?: NavFrom }> = ({ active, from = "md" }) => {
   const scrollTo = useNavTo();
   return (
-  <header className="md:hidden fixed top-0 left-0 right-0 z-50 bg-white border-b border-ink/[0.06] flex items-start justify-between pt-7 pb-5">
+  <header className={`${MOBILE_ONLY[from]} fixed top-0 left-0 right-0 z-50 bg-white border-b border-ink/[0.06] flex items-start justify-between pt-7 pb-5`}>
     <nav className="flex flex-col items-start gap-[7px]">
       {NAV_ITEMS.map((item) => (
         <button

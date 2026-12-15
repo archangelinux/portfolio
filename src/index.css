@@ -6,6 +6,11 @@
   --breakpoint-sm: 700px;
   --breakpoint-md: 850px;
   --breakpoint-lg: 1280px;
+  /* widths below which the fixed side nav / fixed footer would cover a writing
+     page's text column, so that page uses the mobile header / in-flow footer */
+  --breakpoint-postnav: 920px;
+  --breakpoint-postfoot: 1060px;
+  --breakpoint-idxfoot: 1420px;
 
   /* editorial mono palette */
   --color-ink: #161616;

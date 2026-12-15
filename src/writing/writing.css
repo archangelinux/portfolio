@@ -664,15 +664,13 @@
 .wr-kind-text {
   color: color-mix(in srgb, var(--k) 72%, var(--color-ink));
 }
-/* kind filters: outlined in the kind's accent, filled with its tint when selected */
+/* kind filters: label in the kind's accent, filled with its tint when selected */
 .wr-kind-filter {
   color: color-mix(in srgb, var(--k) 72%, var(--color-ink));
-  border: 1px solid color-mix(in srgb, var(--k) 28%, #fff);
 }
 .wr-kind-filter:hover {
   background: color-mix(in srgb, var(--k) 8%, #fff);
 }
 .wr-kind-filter[aria-pressed="true"] {
-  border-color: transparent;
   background: color-mix(in srgb, var(--k) 18%, #fff);
 }

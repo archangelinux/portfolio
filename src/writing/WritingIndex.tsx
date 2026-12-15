@@ -5,6 +5,7 @@ import { SideNav, ContactRail, MobileHeader } from "@/scenes/navbar";
 import SiteFooter from "@/scenes/SiteFooter";
 import Library from "@/scenes/library";
 import { posts, formatDate, PostKind } from "./posts";
+import WritingTitle from "./WritingTitle";
 import "./writing.css";
 
 const KIND_LABEL: Record<PostKind, string> = {
@@ -33,17 +34,17 @@ const WritingIndex: React.FC = () => {
 
   return (
     <div className="app">
-      <SideNav active="writing" />
-      <ContactRail />
+      <SideNav active="writing" from="lg" />
+      <ContactRail from="lg" />
       <div className="max-w-[1080px] mx-auto px-6">
-        <MobileHeader active="writing" />
+        <MobileHeader active="writing" from="lg" />
 
         <main className="pt-40 pb-24 font-serif">
           <motion.header {...fade(0)} className="mb-12 md:mb-16">
-            <h1 className="page-title">
-              writing
+            <h1 className="leading-none">
+              <WritingTitle className="block h-[76px] w-auto -ml-1" weight={2} />
             </h1>
-            <div className="mt-5 flex items-center gap-1.5">
+            <div className="mt-3 flex items-center gap-1.5">
               {FILTERS.map((f) =>
                 f.id === "all" ? (
                   <button
@@ -133,10 +134,10 @@ const WritingIndex: React.FC = () => {
         </main>
 
         {/* the old footer shelf: books standing on the closing rule */}
-        <section className="md:mb-14 border-b border-ink/[0.08]">
+        <section className="idxfoot:mb-14 border-b border-ink/[0.08]">
           <Library maxScale={0.44} />
         </section>
-        <SiteFooter />
+        <SiteFooter fixedFrom="idxfoot" />
       </div>
     </div>
   );

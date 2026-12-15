@@ -111,10 +111,10 @@ const WritingPost: React.FC = () => {
 
   return (
     <div className="app">
-      <SideNav active="writing" />
-      <ContactRail />
+      <SideNav active="writing" from="postnav" />
+      <ContactRail from="postnav" />
       <div className="max-w-[1080px] mx-auto px-6">
-        <MobileHeader active="writing" />
+        <MobileHeader active="writing" from="postnav" />
 
         <div className="font-serif pt-40 pb-24 mx-auto max-w-[680px] lg:max-w-none lg:grid lg:grid-cols-[1fr_680px_1fr] lg:gap-x-10">
           {/* header + body live in the middle column; toc hangs in the right gutter */}
@@ -214,7 +214,7 @@ const WritingPost: React.FC = () => {
             </motion.aside>
           )}
         </div>
-        <SiteFooter />
+        <SiteFooter fixedFrom="postfoot" />
       </div>
     </div>
   );

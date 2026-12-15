@@ -1,0 +1,346 @@
+/* ——— radio: a cream plastic cabinet, standing on the shelf line
+   beside the books (see Radio.tsx). It is a box in perspective, seen from above
+   and from the left (where the books are), so its top and left side show. The screen is 80px tall because that is
+   the height of Spotify's compact player. ——— */
+.radio {
+  /* the casing: matte plastic. Change these two to recolour the cabinet */
+  --shell: #ece6d9;
+  --shell-dark: #d3ccbc;
+  /* wide enough that Spotify's compact player keeps its own play button */
+  width: 480px;
+  max-width: 100%;
+  margin-bottom: -1px; /* stand on the shelf line, as the books do */
+  font-family: var(--font-mono);
+  --depth: 80px;
+  perspective: 900px;
+  perspective-origin: -40% -150%;
+}
+.radio-cab {
+  position: relative;
+  transform-style: preserve-3d;
+}
+/* top and side: each hinged on a front edge and folded back by a quarter turn.
+   The top catches the light and the side is in shade. */
+.radio-top,
+.radio-side {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.radio-top {
+  width: 100%;
+  height: var(--depth);
+  border-radius: 0 12px 0 0;
+  background: color-mix(in srgb, var(--shell) 55%, #fff);
+  transform-origin: top;
+  transform: rotateX(-90deg);
+}
+.radio-side {
+  width: var(--depth);
+  height: 100%;
+  background: color-mix(in srgb, var(--shell-dark) 88%, #000);
+  transform-origin: left;
+  transform: rotateY(90deg);
+}
+
+/* seen from straight ahead: the vanishing point is centred, so the side is
+   edge-on and the top narrows evenly towards the back */
+.radio[data-view="front"] {
+  perspective-origin: 50% -150%;
+}
+.radio[data-view="front"] .radio-side {
+  display: none;
+}
+.radio[data-view="front"] .radio-top {
+  border-radius: 0;
+}
+.radio[data-view="front"] .radio-body {
+  border-radius: 5px 5px 14px 14px;
+}
+
+/* cabinet front: a moulded lip around the face */
+.radio-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px;
+  gap: 9px 10px;
+  padding: 11px;
+  position: relative;
+  border: 4px solid var(--shell-dark);
+  /* nearly square where the top and side meet the front, rounder at the right */
+  border-radius: 5px 14px 14px 5px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--shell) 70%, #fff) 0%, var(--shell) 45%, color-mix(in srgb, var(--shell) 55%, var(--shell-dark)) 100%);
+  /* matte: the lip catches a little light above and shades below */
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), inset 0 -2px 3px rgb(0 0 0 / 0.08);
+}
+
+/* — screen — */
+.radio-screen {
+  position: relative;
+  box-sizing: content-box;
+  height: 80px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #121212;
+  /* black glass, set into the casing */
+  box-shadow: 0 0 0 2px #1a1a1a, 0 1px 0 3px rgb(255 255 255 / 0.9), 0 -1px 0 3px rgb(0 0 0 / 0.1);
+}
+.radio-screen iframe {
+  display: block;
+  border: 0;
+}
+/* Spotify's player keeps its full size, so it loads and plays as usual, but it
+   is transparent and can't be clicked: the display below covers it */
+.radio-host {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+/* the radio's own display: cover, station, playlist, and a progress line */
+.radio-display {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 100%;
+  padding: 8px 12px 8px 8px;
+  color: #e9efe9;
+  /* faint scan lines over a dark display */
+  background: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 3px), #171a19;
+}
+.radio-display img {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.radio-display-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.radio-display-kicker,
+.radio-display-link {
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #8fa39a;
+}
+.radio-display-title {
+  font-size: 15px;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.radio-display-link {
+  align-self: flex-start;
+  transition: color 0.3s;
+}
+.radio-display-link:hover {
+  color: #e9efe9;
+}
+.radio-display-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #ffd27a;
+  transform-origin: left;
+  transition: transform 0.3s linear;
+}
+.radio-idle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 8px 12px;
+  color: #d9e6df;
+  /* faint scan lines over a dark display */
+  background: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 3px), #161a19;
+}
+.radio-idle-kicker {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8fa39a;
+}
+.radio-idle-title {
+  font-size: 12px;
+  line-height: 1.3;
+}
+.radio-idle:hover .radio-idle-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* — speaker: holes punched through the casing, two offset grids — */
+.radio-grille {
+  height: 46px;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle, #4f4a42 0.9px, transparent 1.2px) 0 0 / 4px 4px,
+    radial-gradient(circle, #4f4a42 0.9px, transparent 1.2px) 2px 2px / 4px 4px,
+    color-mix(in srgb, var(--shell) 80%, var(--shell-dark));
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.18), 0 1px 0 rgb(255 255 255 / 0.9);
+}
+
+/* — control panel: brushed champagne metal, standing a little proud of the casing — */
+.radio-panel {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 6px 7px;
+  border-radius: 7px;
+  background:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.1) 0 0.5px, transparent 0.5px 1.5px, rgb(0 0 0 / 0.05) 1.5px 2px),
+    linear-gradient(180deg, #e8dcc3 0%, #d3c4a4 55%, #bfae8b 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    inset 0 -1px 0 rgb(0 0 0 / 0.25),
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 0 0 1px #a99c80;
+}
+/* the dial's surround: a dark well with one unbroken band, lit amber while playing */
+.radio-ring {
+  --window: #5b4a2c;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, #14100c 0 74%, var(--window) 76% 88%, #14100c 90%);
+  box-shadow: inset 0 0 0 2px #14100c, 0 0 0 1.5px #a8956c, 0 1px 0 2px rgb(255 255 255 / 0.5);
+  transition: box-shadow 0.4s;
+}
+.radio-ring[data-on="true"] {
+  --window: #ffd27a;
+  box-shadow: inset 0 0 0 2px #14100c, 0 0 0 1.5px #a8956c, 0 1px 0 2px rgb(255 255 255 / 0.5), 0 0 12px rgb(255 190 90 / 0.75);
+}
+
+/* — controls — */
+.radio-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-bottom: 2px;
+}
+/* Push buttons: small domes of the same spun metal as the dial, each seated in
+   a dark groove and lit from the top left. The icon is engraved (dark, with a
+   thin light edge below it). Pressing dishes the dome in place: the shading
+   moves inside and nothing shifts. The play button is a little larger and
+   stays pressed while music plays. */
+.radio-btn {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, rgb(255 255 255 / 0.55), transparent 55%),
+    conic-gradient(#efe4c9, #b7a47e 12%, #ece0c4 26%, #a8956f 40%, #f1e6cc 55%, #b3a07a 68%, #ece0c4 82%, #efe4c9);
+  box-shadow:
+    0 0 0 1.5px #6f6145,
+    -1px -1px 2px 1px rgb(255 252 240 / 0.7),
+    1.5px 2px 3px 1px rgb(60 48 24 / 0.55);
+  cursor: pointer;
+  transition: box-shadow 0.12s ease;
+}
+.radio-btn-play {
+  width: 25px;
+  height: 25px;
+}
+.radio-btn svg {
+  width: 9px;
+  height: 9px;
+  fill: #4a3d26;
+  filter: drop-shadow(0 0.6px 0 rgb(255 255 255 / 0.55));
+}
+.radio-btn-play svg {
+  width: 11px;
+  height: 11px;
+}
+.radio-btn:active:not(:disabled),
+.radio-btn[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 1.5px #6f6145,
+    inset 2px 2px 4px rgb(60 48 24 / 0.6),
+    inset -1px -1px 2px rgb(255 252 240 / 0.6);
+}
+@media (prefers-reduced-motion: reduce) {
+  .radio-btn {
+    transition: none;
+  }
+}
+button.radio-btn {
+  cursor: pointer;
+}
+.radio-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.94);
+}
+.radio-btn:disabled,
+.radio-dial:disabled {
+  cursor: default;
+}
+/* the dial: spun metal (the alternating light and dark wedges a lathe leaves)
+   with a notch, so its rotation is visible */
+.radio-dial {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.35) 0 6%, transparent 7%),
+    conic-gradient(#f4ead2, #b3a07a 9%, #efe3c8 18%, #a8956f 30%, #f1e6cc 42%, #b9a680 53%, #f4ead2 64%, #ab9872 76%, #ece0c4 88%, #f4ead2);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.18),
+    inset 0 1px 1px rgb(255 255 255 / 0.7),
+    0 3px 4px rgb(0 0 0 / 0.65);
+  cursor: grab;
+  touch-action: none; /* a drag turns the dial instead of scrolling the shelf */
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* while dragged the dial follows the pointer exactly */
+.radio-dial[data-dragging="true"] {
+  cursor: grabbing;
+  transition: none;
+}
+.radio-dial::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  width: 2px;
+  height: 9px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: #4a3d26;
+}
+.radio button:focus-visible,
+.radio a:focus-visible {
+  outline: 2px solid #e9dfd2;
+  outline-offset: 2px;
+}
+
+/* — feet: short dark rubber pads — */
+.radio-legs {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 30px;
+}
+.radio-legs span {
+  width: 26px;
+  height: 5px;
+  border-radius: 0 0 4px 4px;
+  background: #3b3835;
+}

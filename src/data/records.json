@@ -1,0 +1,26 @@
+{
+  "profile": "https://open.spotify.com/user/31diyryfpzgewca7meyzv3vz456m",
+  "default": "https://open.spotify.com/playlist/7fc5QsOaasRBWKgROywtkS",
+  "records": [
+    {
+      "url": "https://open.spotify.com/playlist/5M0tjpDWPHkDs2bi2Ozl2H",
+      "title": "dopamine",
+      "cover": "https://mosaic.scdn.co/300/ab67616d00001e023b9b742c5c525af6e6767d87ab67616d00001e023db98a6290b17283bd2a3186ab67616d00001e02c3ab8d3ef3518c83fee8f50eab67616d00001e02cab898cdda3ee7d1e9b25646"
+    },
+    {
+      "url": "https://open.spotify.com/playlist/5FCfV1RAeyZKUox9qtDIAu",
+      "title": "basking",
+      "cover": "https://mosaic.scdn.co/300/ab67616d00001e0217a3b492679522901c5da94eab67616d00001e029cb53b7a34c898380cec05b2ab67616d00001e02b8ed7e2e50f4074e619eb75aab67616d00001e02ec4f8c81eb9ddee00e01798d"
+    },
+    {
+      "url": "https://open.spotify.com/playlist/2oNoKFMvRIOy3OrCl63p21",
+      "title": "workaholic",
+      "cover": "https://mosaic.scdn.co/300/ab67616d00001e02302eea7419c929a4569cba85ab67616d00001e024d3e36da447a3166b1c34b72ab67616d00001e02828e52cfb7bf22869349799eab67616d00001e02c8dd8f0b4c76768fb6407ce6"
+    },
+    {
+      "url": "https://open.spotify.com/playlist/7fc5QsOaasRBWKgROywtkS",
+      "title": "2018",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da845bbcec1a1f3f2b3d86ef1b89"
+    }
+  ]
+}

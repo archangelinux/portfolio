@@ -10,6 +10,8 @@ export interface Book {
   rating?: number | null;
   note?: string;
   pages?: number;
+  /** unscaled spine thickness in px, for a book whose page count undersells it */
+  thickness?: number;
   /** how tall the book stands: "tall", "regular" (the default), "short" or "tiny" */
   height?: string;
   cover?: string;
@@ -136,7 +138,8 @@ export const loadAllSpineColors = () =>
 
 // Unscaled thickness of a spine set in type: roughly 1px per 12 pages at full
 // size. A spine image sets its own thickness from its proportions instead.
-export const thickness = (b: Book) => Math.max(15, (b.pages ?? 300) / 12);
+// library.json's `thickness` overrides it for a book whose page count undersells it.
+export const thickness = (b: Book) => b.thickness ?? Math.max(15, (b.pages ?? 300) / 12);
 
 // How tall a book stands against a regular one, from library.json's `height`.
 const HEIGHTS: Record<string, number> = { tall: 1.14, regular: 1, short: 0.87, tiny: 0.72 };

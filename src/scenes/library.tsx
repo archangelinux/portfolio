@@ -1,6 +1,7 @@
 import React, { CSSProperties, useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import useMediaQuery from "@/hooks/useMediaQuery";
+import Radio, { RADIO_WIDTH } from "@/scenes/Radio";
 import "./library.css";
 import { books, coverSrc, hash, CLOTH, inkFor, colorCache, loadSpineColor, loadAllSpineColors, thickness, spineImage, heightFactor, type Book } from "./books";
 
@@ -160,15 +161,11 @@ const Library: React.FC<{ compact?: boolean; bare?: boolean; maxScale?: number }
 
   // the row's width and where it sits in the viewport: the shelf shrinks to fit
   // the column on narrow screens, and open covers are kept on screen
-  const [rowBox, setRowBox] = useState<{ width: number; left: number; vw: number } | null>(null);
+  const [rowBox, setRowBox] = useState<{ width: number; scroll: number } | null>(null);
   const measureRow = () => {
     const el = rowRef.current;
     if (!el) return;
-    setRowBox({
-      width: el.clientWidth,
-      left: el.getBoundingClientRect().left,
-      vw: document.documentElement.clientWidth,
-    });
+    setRowBox({ width: el.clientWidth, scroll: el.scrollLeft });
   };
   useEffect(() => {
     const el = rowRef.current;
@@ -194,16 +191,35 @@ const Library: React.FC<{ compact?: boolean; bare?: boolean; maxScale?: number }
   };
   const width = (gs: Geometry[]) => gs.reduce((sum, g) => sum + g.D, 0);
   // 8px of slack covers per-book rounding of the thicknesses
-  const avail = rowWidth ? rowWidth - SHELF_EXTRA - 8 : Infinity;
+  // The footer shelf. On a wide screen it never shrinks: its row scrolls
+  // sideways when the books and the radio are wider than the column. On a phone
+  // the radio is scaled down to the column's width and the books sit on top of
+  // it, shrunk in proportion to fit along its top. There the radio is seen from
+  // straight ahead, like the books above it, so only its top shows.
+  const scrolls = !compact && !bare;
+  const stacked = scrolls && isMobile;
+  const radioScale = stacked && rowWidth ? Math.min(1, rowWidth / RADIO_WIDTH) : 1;
+  // stacked books stop short of the radio's ends, where its top narrows towards the back
+  const avail = !rowWidth
+    ? Infinity
+    : stacked
+      ? RADIO_WIDTH * radioScale - SHELF_EXTRA - 8 - 44 * radioScale
+      : scrolls
+        ? Infinity
+        : rowWidth - SHELF_EXTRA - 8;
   let geos = layout(baseScale);
   if (width(geos) > avail) {
     // A shelf too wide for its row first thins the typeset spines, down to 60%
     // of full thickness. Spine images can't thin without distorting, so any
     // remaining excess shrinks every book uniformly.
-    const imgWidth = geos.reduce((sum, g, i) => sum + (spineImage(books[i]) ? g.D : 0), 0);
-    const textWidth = width(geos) - imgWidth;
-    const thin = textWidth > 0 ? Math.max(0.6, Math.min(1, (avail - imgWidth) / textWidth)) : 1;
-    geos = layout(baseScale * thin);
+    // (Books stacked on the radio skip the thinning and only shrink uniformly,
+    // so they keep their proportions.)
+    if (!stacked) {
+      const imgWidth = geos.reduce((sum, g, i) => sum + (spineImage(books[i]) ? g.D : 0), 0);
+      const textWidth = width(geos) - imgWidth;
+      const thin = textWidth > 0 ? Math.max(0.6, Math.min(1, (avail - imgWidth) / textWidth)) : 1;
+      geos = layout(baseScale * thin);
+    }
     const k = Math.min(1, avail / width(geos));
     if (k < 1) geos = geos.map((g) => ({ D: Math.round(g.D * k), H: Math.round(g.H * k), W: Math.round(g.W * k), fs: g.fs * k }));
   }
@@ -211,8 +227,9 @@ const Library: React.FC<{ compact?: boolean; bare?: boolean; maxScale?: number }
   // its spine's centre, so by default it is shifted back to sit centred over
   // the spine. But the open book is also nearer the viewer than the shelf, and
   // perspective magnifies it away from the row's centre line, so a cover near
-  // either end of the shelf can project past the screen edge. The target is
-  // therefore clamped in projected space to the viewport, with a small margin.
+  // either end of the shelf can project past the row's edge, where a scrolling
+  // row clips it. The target is therefore clamped in projected space to the
+  // visible part of the row, with a small margin.
   let x = 4; // `.books` left padding
   const openXs = geos.map(({ D, W }) => {
     const left = x;
@@ -222,8 +239,8 @@ const Library: React.FC<{ compact?: boolean; bare?: boolean; maxScale?: number }
       const cx = rowBox.width / 2; // perspective-origin is the row's centre
       const s = PERSPECTIVE / (PERSPECTIVE - (W + PULL + D / 2)); // magnification at the cover
       const margin = 8;
-      const lo = cx + (margin - rowBox.left - cx) / s;
-      const hi = cx + (rowBox.vw - margin - rowBox.left - cx) / s - W;
+      const lo = rowBox.scroll + cx + (margin - cx) / s;
+      const hi = rowBox.scroll + cx + (rowBox.width - margin - cx) / s - W;
       target = Math.max(lo, Math.min(hi, target));
     }
     return target - left - D / 2;
@@ -237,7 +254,7 @@ const Library: React.FC<{ compact?: boolean; bare?: boolean; maxScale?: number }
       initial={{ opacity: 0 }}
       animate={{ opacity: show ? 1 : 0 }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className={`library-row flex ${compact ? "flex-col gap-3" : "flex-col-reverse md:flex-row md:items-end gap-6 md:gap-5"}`}
+      className={`library-row flex ${compact ? "flex-col gap-3" : scrolls ? (stacked ? "library-scroll flex-col items-start" : "library-scroll items-end gap-5 pr-6") : "flex-col-reverse md:flex-row md:items-end gap-6 md:gap-5"}`}
       style={{ "--perspective": `${PERSPECTIVE}px`, "--pull": `${PULL}px` } as CSSProperties}
     >
       {compact && !bare && (
@@ -257,6 +274,8 @@ const Library: React.FC<{ compact?: boolean; bare?: boolean; maxScale?: number }
         animate={{ y: show ? 0 : 16 }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         className="books"
+        // stacked: the books stand a little back from the front edge of the radio's top
+        style={stacked ? { marginBottom: Math.round(9 * radioScale), alignSelf: "center" } : undefined}
       >
         {books.map((b, i) => (
           <BookSpine
@@ -275,18 +294,15 @@ const Library: React.FC<{ compact?: boolean; bare?: boolean; maxScale?: number }
         ))}
       </motion.div>
 
+      {/* the radio stands on the shelf line beside the books */}
       {!compact && !bare && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: show ? 1 : 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="shrink-0 flex flex-col self-start md:mt-5 pl-2 md:pl-0 md:ml-9"
+          className={`shrink-0 ${stacked ? "" : "ml-2 md:ml-9"}`}
         >
-          <p className="text-[12px] leading-[1.55] text-mute max-w-[230px]">
-            <span className="font-semibold text-ink">you've reached the bottom!</span>
-            <br />
-            here are a few of my favourite reads over the years
-          </p>
+          <Radio scale={radioScale} view={stacked ? "front" : "left"} />
         </motion.div>
       )}
     </motion.div>

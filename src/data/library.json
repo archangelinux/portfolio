@@ -46,6 +46,7 @@
     {
       "isbn": "9781250310460",
       "title": "Ridgeline",
+      "thickness": 48,
       "author": "Michael Punke",
       "shelf": "read",
       "rating": null,
@@ -65,6 +66,7 @@
       "isbn": "9780593237113",
       "height": "tall",
       "title": "The Cult of We",
+      "thickness": 54,
       "author": "Brown & Farrell",
       "shelf": "read",
       "rating": null,
@@ -112,6 +114,7 @@
       "isbn": "9780571270910",
       "height": "tall",
       "title": "Looking for Trouble",
+      "thickness": 56,
       "author": "Cowles",
       "shelf": "read",
       "rating": null,
@@ -239,6 +242,7 @@
     {
       "isbn": "9781524731656",
       "title": "Bad Blood",
+      "thickness": 46,
       "author": "John Carreyrou",
       "shelf": "favourites",
       "rating": null,
