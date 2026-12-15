@@ -41,10 +41,11 @@ const WritingIndex: React.FC = () => {
 
         <main className="pt-40 pb-24 font-serif">
           <motion.header {...fade(0)} className="mb-12 md:mb-16">
-            <h1 className="leading-none">
+            {/* below lg the mobile header already names the page, so the title is kept for screen readers only */}
+            <h1 className="sr-only lg:not-sr-only leading-none">
               <WritingTitle className="block h-[76px] w-auto -ml-1" weight={2} />
             </h1>
-            <div className="mt-3 flex items-center gap-1.5">
+            <div className="lg:mt-3 flex items-center gap-1.5">
               {FILTERS.map((f) =>
                 f.id === "all" ? (
                   <button
