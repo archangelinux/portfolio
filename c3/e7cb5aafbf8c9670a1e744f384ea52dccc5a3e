@@ -1,0 +1,22 @@
+src/scenes/library.css
+  s_70ca82e4d52ad8::t_f348a4c9eabbfb 69-74
+  s_70ca82e4d52ad8::t_652d91dc454acd 75
+src/writing/WritingIndex.tsx
+  s_70ca82e4d52ad8::t_55b14567570131 44-45,48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c3e7cb5aafbf8c9670a1e744f384ea52dccc5a3e",
+  "prompts": {},
+  "sessions": {
+    "s_70ca82e4d52ad8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dc31b277-5fdd-4b43-9ca8-aca32b42903b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "archangelinux <mthrange@gmail.com>"
+    }
+  }
+}
